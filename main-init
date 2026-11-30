@@ -18,7 +18,7 @@ SECOND_STAGE="$(/sbin/select-init-mode)"
 if [ $? -ne 0 ] || [ -z "$SECOND_STAGE" ]; then
     load_kernel_modules modules.load.recovery
     SECOND_STAGE=""
-elif [ "$SECOND_STAGE" = "/normal-init" ]; then
+elif [ "$SECOND_STAGE" = "/normal-init" ] && [ ! -e /etc/sysconfig/load-recovery-modules ]; then
     load_kernel_modules modules.load
 else
     load_kernel_modules modules.load.recovery
